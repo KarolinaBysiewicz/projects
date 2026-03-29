@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Rejestracja – TaskFlow</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+
+
+<div class="auth-container">
+    <div class="auth-card">
+
+        <h2>Załóż konto 🚀</h2>
+        <p class="auth-subtitle">
+            Dołącz do TaskFlow i zacznij organizować swoją pracę
+        </p>
+
+        <form id="registerForm">
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="login" required>
+            </div>
+
+            <div class="form-group">
+                <label>Hasło</label>
+                <input type="password" id="password" required>
+                <small>Minimum 8 znaków</small>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+
+            <button type="submit" class="btn-primary full-width">
+                Zarejestruj się
+            </button>
+
+        </form>
+
+        <p class="auth-footer">
+            Masz już konto?
+            <a href="login.html">Zaloguj się</a>
+        </p>
+
+    </div>
+</div>
+
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+
+</body>
+</html>

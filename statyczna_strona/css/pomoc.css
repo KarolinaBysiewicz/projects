@@ -1,0 +1,109 @@
+/* ===========================
+   STRONA: JAK POMÓC
+   =========================== */
+
+.help-page {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.help-page h1,
+.help-page h2 {
+    color: #9D8189;
+}
+
+.help-page p {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+/* GRID 4 ELEMENTÓW */
+.help-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* zawsze 4 kolumny na dużych ekranach */
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+/* BOXY W GRIDZIE */
+.help-box {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.help-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+.help-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+/* FORMULARZ WPŁATY */
+.donation-section {
+    max-width: 500px;
+    margin: 0 auto 60px;
+    padding: 30px 20px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.donation-section h2 {
+    margin-bottom: 15px;
+    color: #9D8189;
+}
+
+.donation-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.donation-form input[type="number"] {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    width: 100%;
+}
+
+.donation-form .button {
+    width: fit-content;
+    margin: 0 auto;
+}
+
+/* RESPONSYWNOŚĆ */
+@media (max-width: 1200px) {
+    .help-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 kolumny */
+    }
+}
+
+@media (max-width: 700px) {
+    .help-grid {
+        grid-template-columns: 1fr; /* 1 kolumna */
+    }
+}
+
+@media (max-width: 480px) {
+    .help-page p {
+        font-size: 1rem;
+    }
+
+    .donation-section {
+        padding: 20px 15px;
+    }
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Projekt – TaskFlow</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+    <img src="images/logo.png" alt="TaskFlow logo">
+    <span>TaskFlow</span>
+    </a>
+</header>
+
+<div class="form-page">
+    <div class="form-container">
+
+        <h2 id="formTitle">Nowy projekt</h2>
+
+        <form id="projectForm">
+
+            <div class="form-group">
+                <label>Nazwa projektu</label>
+                <input type="text" id="name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Opis</label>
+                <textarea id="description"></textarea>
+            </div>
+
+            <div class="btn-group">
+                <button type="submit" class="btn-primary">Zapisz</button>
+                <a href="dashboard.html" class="btn-outline">Powrót</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 TaskFlow</p>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/project-form.js"></script>
+
+</body>
+</html>

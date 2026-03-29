@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard – TaskFlow</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="TaskFlow logo">
+        <span>TaskFlow</span>
+    </a>
+    <nav>
+        <button id="logoutBtn" class="btn-outline">Wyloguj</button>
+    </nav>
+</header>
+
+<div class="dashboard">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <h2>Projekty</h2>
+            <button onclick="goToProjectForm()" class="btn-primary small">
+                + Nowy
+            </button>
+        </div>
+
+        <ul id="projectList" class="project-list"></ul>
+
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+    <main class="main-content">
+
+        <div class="top-bar">
+            <h2 id="tasksHeader">Wszystkie zadania</h2>
+            <button onclick="goToTaskForm()" class="btn-primary small">
+                + Nowe zadanie
+            </button>
+        </div>
+
+        <!-- SZCZEGÓŁY WYBRANEGO PROJEKTU -->
+        <div id="projectDetails" class="project-details" style="display: none;">
+
+            <h3 id="projectTitle"></h3>
+
+            <p id="projectDescription" class="project-description"></p>
+
+            <div class="project-actions">
+                <button id="editProjectBtn" class="btn-outline small">
+                    Edytuj projekt
+                </button>
+
+                <button id="deleteProjectBtn" class="btn-danger small">
+                    Usuń projekt
+                </button>
+            </div>
+
+        </div>
+
+        <!-- LISTA ZADAŃ -->
+        <div id="taskList" class="task-grid"></div>
+
+    </main>
+
+</div>
+
+<footer>
+    <p>© 2026 TaskFlow</p>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,247 @@
+/* CZCIONKA */
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap');
+
+body {
+    font-family: 'Lora', serif;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+}
+
+
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== BODY + TŁO ===== */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #4A3C32;
+    line-height: 1.6;
+
+    background: url("../img/tlo.webp") center/cover no-repeat fixed;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(6px);
+    background: rgba(243, 238, 217, 0.7); 
+    z-index: -1;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+    position: sticky;
+    top: 0;
+    background: rgba(255, 248, 235, 0.8);
+    backdrop-filter: blur(6px);
+    padding: 12px 0;
+    border-bottom: 1px solid #E8DCC9;
+    z-index: 100;
+}
+
+nav .content {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #A98675;
+}
+
+.nav-logo img.logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #4A3C32;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    color: #A98675;
+}
+
+/* ===== HAMBURGER ===== */
+#hamburger {
+    display: none;
+    width: 30px;
+    cursor: pointer;
+}
+
+/* ===== MAIN (HERO) ===== */
+main {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+main h1 {
+    font-size: 3rem;
+    color: #A98675;
+    margin-bottom: 10px;
+}
+
+main h2 {
+    font-size: 1.6rem;
+    color: #4A3C32;
+    margin-bottom: 20px;
+}
+
+main p {
+    margin-bottom: 15px;
+}
+
+h1, h2, p {
+    text-align: center;
+}
+
+.secondary {
+    color: #6b5a4f;
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 700px;
+    border-radius: 15px;
+    margin: 25px auto;
+    display: block;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.hero-section {
+    text-align: center;
+}
+
+
+/* ===== BUTTON ===== */
+.button {
+    display: inline-block;
+    margin-top: 25px;
+    background: #A98675;
+    padding: 12px 25px;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #8B6C5C;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: rgba(255, 248, 235, 0.8);
+    padding: 25px 0;
+    border-top: 1px solid #E8DCC9;
+}
+
+footer .content {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    gap: 40px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #A98675;
+}
+
+.footer-logo img.logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.footer-menu {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.footer-menu a {
+    text-decoration: none;
+    color: #4A3C32;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.footer-menu a:hover,
+.footer-menu a.active {
+    color: #A98675;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 850px) {
+
+    nav ul {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: rgba(255, 248, 235, 0.95);
+        width: 100%;
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px 0;
+        display: none;
+        border-bottom: 1px solid #E8DCC9;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    #hamburger {
+        display: block;
+    }
+
+    footer .content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    footer .footer-menu {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+

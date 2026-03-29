@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>TaskFlow – Zarządzanie zadaniami</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+    <img src="images/logo.png" alt="TaskFlow logo">
+    <span>TaskFlow</span>
+    </a>
+    <nav>
+        <a href="login.html" class="btn-outline">Zaloguj się</a>
+        <a href="register.html" class="btn-primary">Zarejestruj</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-text">
+        <h1>Zarządzaj projektami i zadaniami w jednym miejscu</h1>
+        <p>
+            Twórz projekty, dodawaj zadania, kontroluj postęp
+            i zwiększ swoją produktywność.
+        </p>
+        <a href="#" id="startBtn" class="btn-primary large">
+            Rozpocznij teraz
+        </a>
+    </div>
+
+    <div class="hero-image">
+        <img src="images/todolist.png" alt="Task management">
+    </div>
+</section>
+
+<section class="features">
+    <h2>Dlaczego TaskFlow?</h2>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>Projekty</h3>
+            <p>Twórz wiele projektów w jednym miejscu.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Zadania</h3>
+            <p>Dodawaj zadania z priorytetem i statusem.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Kontrola postępu</h3>
+            <p>Śledź realizację projektów.</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <h2>Zacznij organizować swoją pracę już dziś</h2>
+    <a href="register.html" class="btn-primary large">
+        Załóż darmowe konto
+    </a>
+</section>
+
+<footer>
+    <p>© 2026 TaskFlow</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const startBtn = document.getElementById("startBtn");
+    const userId = localStorage.getItem("userId");
+
+    if (userId) {
+        startBtn.textContent = "Przejdź do aplikacji";
+    }
+
+    startBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        if (userId) {
+            window.location.href = "dashboard.html";
+        } else {
+            window.location.href = "register.html";
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>

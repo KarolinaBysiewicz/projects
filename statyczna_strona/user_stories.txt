@@ -1,0 +1,39 @@
+1. Przeglądanie zwierząt
+
+Jako użytkownik chcę przeglądać listę zwierząt do adopcji, aby szybko znaleźć psa lub kota, który mnie zainteresuje.
+
+2. Szczegóły zwierzęcia
+
+Jako użytkownik chcę wejść w profil konkretnego zwierzęcia, aby poznać jego charakter, wiek i najważniejsze informacje.
+
+3. Intuicyjna nawigacja
+
+Jako użytkownik chcę mieć przejrzyste menu, aby łatwo przełączać się między stronami (O nas, Pomoc, Zwierzęta, Kontakt).
+
+4. Strona responsywna
+
+Jako użytkownik korzystający z telefonu chcę, aby strona poprawnie działała na małym ekranie, aby wygodnie z niej korzystać.
+
+5. Estetyczny wygląd
+
+Jako użytkownik chcę, aby strona była przejrzysta i estetyczna, aby korzystanie z niej było przyjemne.
+
+6. Sekcja „Jak pomóc”
+
+Jako użytkownik chcę zobaczyć różne formy pomocy schronisku, aby wybrać taką, która najlepiej mi odpowiada.
+
+7. Strona „O nas”
+
+Jako użytkownik chcę poznać misję, historię i lokalizację schroniska, aby wiedzieć, komu pomagam.
+
+8. Mapa dojazdu
+
+Jako użytkownik chcę zobaczyć mapę z lokalizacją schroniska, aby łatwo do niego trafić.
+
+9. Formularz kontaktowy
+
+Jako użytkownik chcę wysłać wiadomość przez formularz kontaktowy, aby szybko skontaktować się ze schroniskiem.
+
+10. Walidacja formularza
+
+Jako użytkownik chcę, aby formularz sprawdzał poprawność danych, aby mieć pewność, że wiadomość została wysłana prawidłowo.

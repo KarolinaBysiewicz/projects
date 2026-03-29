@@ -1,0 +1,188 @@
+/* ===========================
+   STRONA: WYBÓR (KOTY / PSY)
+   =========================== */
+
+.animals-choice {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+    color: #5b4a42; 
+}
+
+.choice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.choice-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    
+    background: #fdf7f1; 
+    border-radius: 16px;
+    padding: 20px;
+
+    box-shadow: 0 5px 12px rgba(0,0,0,0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.choice-box img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.choice-box h2 {
+    margin-top: 15px;
+    font-size: 1.7rem;
+    color: #6d564f; 
+}
+
+.choice-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+    background: #f3e8dd; 
+}
+
+
+/* ===========================
+   SIATKA ZWIERZĄT (PSY / KOTY)
+   =========================== */
+
+.animals-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.animals-grid h1 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.2rem;
+    color: #9D8189; 
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+}
+
+.animal-card {
+    background: #fff8f1; 
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #5a4a43;
+
+    box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.animal-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.animal-card h3 {
+    margin: 15px;
+    font-size: 1.4rem;
+    color: #6a524b; 
+    text-align: center;
+}
+
+.animal-card p {
+    margin: 0 15px 20px;
+    color: #7a6a63; 
+}
+
+.animal-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 18px rgba(0,0,0,0.18);
+}
+
+
+/* ===========================
+   RESPONSYWNOŚĆ
+   =========================== */
+
+@media (max-width: 480px) {
+    .animal-card img {
+        height: 180px;
+    }
+
+    .choice-box img {
+        height: 160px;
+    }
+}
+
+
+/* ===========================
+   STRONA POJEDYNCZEGO ZWIERZAKA
+   =========================== */
+
+.animal-page {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.animal-page h1 {
+    font-size: 2.5rem;
+    color: #9D8189; 
+    margin-bottom: 10px;
+}
+
+.animal-page h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #7a6a63;
+}
+
+.animal-image {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 15px;
+    margin: 25px auto;
+    display: block;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+}
+
+/* opis charakteru */
+.animal-info {
+    text-align: left;
+    margin: 20px 0;
+    line-height: 1.6;
+    color: #5b4a42;
+}
+
+
+/* ===========================
+   PRZYCISK POWROTU
+   =========================== */
+
+.back-button {
+    display: inline-block;
+    margin-bottom: 25px;
+    background: #f3e8dd; 
+    color: #9D8189;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background: #e9d8cc;
+    color: #b8979d;
+}

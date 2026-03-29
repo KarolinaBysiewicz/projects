@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/pomoc.css">
+    <script src="script.js" defer></script>
+    <title>Cztery Łapy – Jak Pomóc</title>
+</head>
+
+<body>
+    <!-- TŁO -->
+    <div class="bg-layer bg1"></div>
+    <div class="bg-layer bg2"></div>
+    <div class="bg-layer bg3"></div>
+    <div class="bg-layer bg4"></div>
+
+    <!-- NAWIGACJA -->
+    <nav>
+        <div class="content">
+            <div class="nav-logo">
+                <img src="img/logo.png" alt="Cztery Łapy logo" class="logo">
+                <span>Cztery Łapy</span>
+            </div>
+
+            <ul id="top-menu">
+                <li><a href="index.html">Strona główna</a></li>
+                <li><a href="zwierzeta.html">Zwierzęta do adopcji</a></li>
+                <li><a href="pomoc.html" class="active">Jak pomóc</a></li>
+                <li><a href="onas.html">O nas</a></li>
+                <li><a href="kontakt.html">Kontakt</a></li>
+            </ul>
+
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" id="hamburger">
+                <path d="M4 18L20 18" stroke="#9D8189" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M4 12L20 12" stroke="#9D8189" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M4 6L20 6" stroke="#9D8189" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+        </div>
+    </nav>
+
+    <!-- TREŚĆ STRONY -->
+    <main class="help-page">
+        <h1>Jak możesz pomóc naszym zwierzakom</h1>
+        <p>Twoje wsparcie pozwala nam zapewnić opiekę, bezpieczeństwo i szansę na nowy dom dla porzuconych psów i kotów.</p>
+
+        <div class="help-grid">
+
+            <div class="help-box">
+                <img src="img/pomoc/donate.webp" alt="Darowizny" class="help-image">
+                <h2>Darowizny pieniężne</h2>
+                <p>Wpłaty pieniężne pomagają nam w codziennej opiece nad zwierzętami, zakupie karmy i leków.</p>
+            </div>
+
+            <div class="help-box">
+                <img src="img/pomoc/volunteer.webp" alt="Wolontariat" class="help-image">
+                <h2>Wolontariat</h2>
+                <p>Pomagaj w spacerach, opiece, sprzątaniu i codziennej pracy w schronisku.</p>
+            </div>
+
+            <div class="help-box">
+                <img src="img/pomoc/adopt.webp" alt="Adopcja" class="help-image">
+                <h2>Adopcja</h2>
+                <p>Największą pomocą jest przyjęcie zwierzaka do swojego domu i zapewnienie mu miłości.</p>
+            </div>
+
+            <div class="help-box">
+                <img src="img/pomoc/supplies.webp" alt="Rzeczy dla zwierząt" class="help-image">
+                <h2>Rzeczy dla zwierząt</h2>
+                <p>Możesz przekazać karmę, koce, zabawki i inne niezbędne rzeczy.</p>
+            </div>
+
+        </div>
+
+        <!-- FORMULARZ WPŁATY -->
+        <section class="donation-section">
+            <h2>Przekaż darowiznę</h2>
+            <p>Wybierz kwotę, którą chcesz przekazać naszym zwierzakom:</p>
+
+            <form class="donation-form" action="#" method="POST">
+                <label>
+                    Kwota (PLN):
+                    <input type="number" name="amount" min="10" placeholder="np. 50" required>
+                </label>
+                <button type="submit" class="button">Wpłać</button>
+            </form>
+
+        </section>
+    </main>
+
+    <!-- STOPKA -->
+    <footer>
+        <div class="content footer-flex">
+            <div class="footer-logo">
+                <img src="img/logo.png" alt="Cztery Łapy logo" class="logo">
+                <span>Cztery Łapy</span>
+            </div>
+
+            <ul class="footer-menu">
+                <li><a href="index.html">Strona główna</a></li>
+                <li><a href="zwierzeta.html">Zwierzęta do adopcji</a></li>
+                <li><a href="pomoc.html" class="active">Jak pomóc</a></li>
+                <li><a href="onas.html">O nas</a></li>
+                <li><a href="kontakt.html">Kontakt</a></li>
+            </ul>
+        </div>
+    </footer>
+
+</body>
+
+</html>
