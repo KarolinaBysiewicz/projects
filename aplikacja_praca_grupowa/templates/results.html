@@ -1,0 +1,256 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="/">&larr; Wróć do wyszukiwania</a>
+</div>
+
+<h2>Wyniki wyszukiwania</h2>
+<p class="text-muted">Liczba znalezionych lekarzy: {{ doctors|length }}</p>
+
+{% if doctors|length == 0 %}
+    <div class="alert alert-warning">
+        Nie znaleziono lekarzy spełniających kryteria. Spróbuj zmienić filtry.
+    </div>
+{% else %}
+    {% for doc in doctors %}
+        <div class="doctor-card">
+            <div class="doctor-avatar">IMG</div>
+
+            <div class="doctor-info">
+                <h4>{{ doc.name }}</h4>
+                <p class="doctor-specialty">{{ doc.spec }}</p>
+                <p class="doctor-location">📍 {{ doc.city|capitalize }}, {{ doc.address }}</p>
+                <span class="doctor-rating">★ {{ doc.rating }}/5</span>
+                <span class="text-muted">{{ doc.price }} zł / wizyta</span>
+            </div>
+
+            <div class="doctor-actions">
+                <p class="doctor-next-slot">Dostępny termin:</p>
+                <h5 class="mb-3">{{ doc.next_slot }}</h5>
+
+
+                <button class="btn btn-outline-secondary">Profil</button>
+                <button class="btn btn-primary" onclick="openBookingModal({{ doc.id }})">
+                    Umów wizytę
+                </button>
+            </div>
+        </div>
+    {% endfor %}
+{% endif %}
+
+<!-- MODAL: Wybór terminu i rezerwacja -->
+<div class="modal fade" id="calendarModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Wybierz termin wizyty</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="calendarContent">
+                <div class="text-center">
+                    <div class="spinner-border" role="status"></div>
+                    <p>Ładowanie terminów...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: Szczegóły rezerwacji -->
+<div class="modal fade" id="detailsModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5>Potwierdź rezerwację</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="detailsContent">
+                <!-- Dynamicznie wypełniane -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let selectedDoctor = null;
+let selectedDate = null;
+let selectedTime = null;
+
+// Otwórz modal z kalendarzem
+function openBookingModal(doctorId) {
+    {% if not session.user_email %}
+        // Jeśli niezalogowany - przekieruj do logowania
+        sessionStorage.setItem('pendingDoctorId', doctorId);
+        sessionStorage.setItem('returnUrl', window.location.pathname + window.location.search);
+        window.location.href = "{{ url_for('login') }}?return_to=" + encodeURIComponent(window.location.pathname + window.location.search);
+        return;
+    {% endif %}
+
+    selectedDoctor = doctorId;
+
+    // Pobierz dostępne sloty z API
+    fetch(`/api/doctor/${doctorId}/slots`)
+        .then(res => res.json())
+        .then(data => {
+            const doctor = data.doctor;
+            const slots = data.slots;
+
+            let html = `
+                <div class="alert alert-info">
+                    <strong>${doctor.name}</strong> - ${doctor.spec}<br>
+                    ${doctor.address}, ${doctor.city}<br>
+                    ${doctor.price} zł
+                </div>
+                <h6>Dostępne terminy</h6>
+            `;
+
+            if (Object.keys(slots).length === 0) {
+                html += '<div class="alert alert-warning">Brak dostępnych terminów</div>';
+            } else {
+                for (const [date, times] of Object.entries(slots)) {
+                    html += `
+                        <div class="card mb-3">
+                            <div class="card-header">
+                                <strong>${date}</strong>
+                            </div>
+                            <div class="card-body">
+                                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+                    `;
+
+                    times.forEach(time => {
+                        html += `
+                            <button type="button" class="btn btn-outline-primary"
+                                    onclick="selectSlot('${date}', '${time}')">
+                                ${time}
+                            </button>
+                        `;
+                    });
+
+                    html += `
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            document.getElementById('calendarContent').innerHTML = html;
+            new bootstrap.Modal(document.getElementById('calendarModal')).show();
+        });
+}
+
+// Wybierz termin
+function selectSlot(date, time) {
+    selectedDate = date;
+    selectedTime = time;
+
+    bootstrap.Modal.getInstance(document.getElementById('calendarModal')).hide();
+
+    // Pobierz dane dla drugiego modala (pacjenci)
+    fetch('/api/patients')
+        .then(res => res.json())
+        .then(data => {
+            const patients = data.patients;
+
+            let html = `
+                <div class="alert alert-success">
+                    <strong>Wybrany termin:</strong><br>
+                    ${selectedDate} o ${selectedTime}
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Dla kogo umawiasz wizytę?</label>
+                    <select id="patientSelect" class="form-control">
+            `;
+
+            patients.forEach(p => {
+                html += `<option value="${p.name}">${p.name} (${p.relation})</option>`;
+            });
+
+            html += `
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Typ wizyty</label>
+                    <select id="visitTypeSelect" class="form-control">
+                        <option value="Konsultacja">Konsultacja</option>
+                        <option value="Kontrola">Kontrola</option>
+                        <option value="Badanie">Badanie</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary btn-full" onclick="confirmBooking()">
+                    Zatwierdź rezerwację
+                </button>
+            `;
+
+            document.getElementById('detailsContent').innerHTML = html;
+            new bootstrap.Modal(document.getElementById('detailsModal')).show();
+        });
+}
+
+// Finalizacja rezerwacji
+function confirmBooking() {
+    const patient = document.getElementById('patientSelect').value;
+    const visitType = document.getElementById('visitTypeSelect').value;
+
+    fetch('/api/book', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            doctor_id: selectedDoctor,
+            patient: patient,
+            visit_type: visitType,
+            date: selectedDate,
+            time: selectedTime
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            // Zamknij modal
+            bootstrap.Modal.getInstance(document.getElementById('detailsModal')).hide();
+
+            // Pokaż komunikat sukcesu
+            const overlay = document.createElement('div');
+            overlay.style.cssText = `
+                position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+                background: rgba(0,0,0,0.5); display: flex;
+                justify-content: center; align-items: center; z-index: 9999;
+            `;
+            overlay.innerHTML = `
+                <div class="card" style="padding: 3rem; text-align: center; max-width: 400px;">
+                    <div style="font-size: 64px; color: #198754;">✓</div>
+                    <h3 class="mt-3 mb-2">Wizyta zarezerwowana!</h3>
+                    <p class="text-muted">${data.message}</p>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+
+            setTimeout(() => {
+                window.location.href = "{{ url_for('index') }}";
+            }, 2000);
+        } else {
+            alert('Błąd: ' + data.error);
+        }
+    });
+}
+
+
+document.addEventListener('DOMContentLoaded', function() {
+    const pendingDoctorId = sessionStorage.getItem('pendingDoctorId');
+
+    {% if session.user_email %}
+    if (pendingDoctorId) {
+        sessionStorage.removeItem('pendingDoctorId');
+        sessionStorage.removeItem('returnUrl');
+
+        setTimeout(() => openBookingModal(parseInt(pendingDoctorId)), 500);
+    }
+    {% endif %}
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,147 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-3">
+        <div class="profile-sidebar">
+            <div class="text-center">
+                <div class="profile-avatar-large">
+                    {{ user.name[0] }}
+                </div>
+                <h5>{{ user.name }}</h5>
+                <p class="text-muted">{{ session.user_email }}</p>
+            </div>
+
+            <ul class="profile-nav">
+                <li><a class="active" href="#appointments">📅 Moje wizyty</a></li>
+                <li><a href="#family">👨‍👩‍👧 Rodzina</a></li>
+                <li><a href="#data">📋 Dane osobowe</a></li>
+                <li><a class="text-danger" href="{{ url_for('logout') }}">🚪 Wyloguj</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-md-9">
+
+        <div class="card" id="appointments">
+            <div class="card-header">
+                <h5>📅 Kalendarz wizyt</h5>
+            </div>
+
+            <div class="tabs" role="tablist">
+                <button class="tab-button active" data-bs-toggle="tab" data-bs-target="#future">
+                    Przyszłe ({{ future_appointments|length }})
+                </button>
+                <button class="tab-button" data-bs-toggle="tab" data-bs-target="#past">
+                    Odbyte ({{ past_appointments|length }})
+                </button>
+            </div>
+
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="future">
+                    {% if future_appointments|length == 0 %}
+                        <p class="text-muted">Brak zaplanowanych wizyt.</p>
+                    {% else %}
+                        {% for appt in future_appointments %}
+                        <div class="appointment-card">
+                            <h6>{{ appt.specialty }} | {{ appt.type }}</h6>
+                            <p><strong>Pacjent:</strong> {{ appt.patient }}</p>
+                            <p class="text-muted">📍 {{ appt.address }}</p>
+                            <p class="text-primary">📅 {{ appt.date }} godz. {{ appt.time }}</p>
+                        </div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+
+                <!-- Tab Odbyte -->
+                <div class="tab-pane fade" id="past">
+                    {% if past_appointments|length == 0 %}
+                        <p class="text-muted">Brak historii wizyt.</p>
+                    {% else %}
+                        {% for appt in past_appointments %}
+                        <div class="appointment-card">
+                            <h6>{{ appt.specialty }} | {{ appt.type }}</h6>
+                            <p class="text-muted">📅 {{ appt.date }} godz. {{ appt.time }} | {{ appt.patient }}</p>
+                        </div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- KARTA 2: Rodzina -->
+        <div class="card" id="family">
+            <div class="card-header">
+                <h5>👨‍👩‍👧 Członkowie rodziny</h5>
+            </div>
+
+            {% if family_members|length == 0 %}
+                <p class="text-muted">Nie dodałeś jeszcze członków rodziny.</p>
+            {% else %}
+                {% for member in family_members %}
+                <div class="appointment-card">
+                    <h6>{{ member.name }} <span class="text-muted">({{ member.relation }})</span></h6>
+                    {% if member.pesel %}
+                        <p class="text-muted">PESEL: {{ member.pesel }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addFamilyModal">
+                + Dodaj osobę
+            </button>
+        </div>
+
+        <!-- KARTA 3: Dane osobowe -->
+        <div class="card" id="data">
+            <div class="card-header">
+                <h5>📋 Twoje dane</h5>
+            </div>
+
+            <p><strong>Imię i nazwisko:</strong> {{ user.name }}</p>
+            <p><strong>Email:</strong> {{ session.user_email }}</p>
+            <p><strong>Telefon:</strong> {{ user.phone or "nie podano" }}</p>
+            <p><strong>PESEL:</strong> {{ user.pesel or "nie podano" }}</p>
+
+            <button class="btn btn-outline-primary" style="margin-top: 1rem">Edytuj dane</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- Modal: Dodaj członka rodziny -->
+<div class="modal fade" id="addFamilyModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5>Dodaj członka rodziny</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form method="POST" action="/add_family">
+                    <div class="form-group">
+                        <label class="form-label">Imię i nazwisko</label>
+                        <input type="text" name="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Relacja</label>
+                        <input type="text" name="relation" class="form-control" placeholder="np. Syn, Córka, Małżonek" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">PESEL (opcjonalnie)</label>
+                        <input type="text" name="pesel" class="form-control" maxlength="11">
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary">Dodaj</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-7">
+        <a href="{{ url_for('book', doc_id=doctor.id) }}" class="text-decoration-none mb-3 d-inline-block">
+            &larr; Zmień termin
+        </a>
+
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Krok 2: Szczegóły wizyty</h4>
+            </div>
+            <div class="card-body p-4">
+
+                <div class="alert alert-success mb-4">
+                    <strong>Wybrany termin:</strong><br>
+                    📅 {{ selected_date }} o godzinie {{ selected_time }}<br>
+                    🏥 {{ doctor.name }}
+                </div>
+
+                <form method="POST" action="{{ url_for('book_finalize', doc_id=doctor.id) }}">
+
+                    <input type="hidden" name="date" value="{{ selected_date }}">
+                    <input type="hidden" name="time" value="{{ selected_time }}">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Dla kogo umawiasz wizytę?</label>
+                        <select name="patient" class="form-select" required>
+                            <option value="{{ user_name }}">{{ user_name }} (Ja)</option>
+                            {% for member in family %}
+                            <option value="{{ member.name }}">{{ member.name }} ({{ member.relation }})</option>
+                            {% endfor %}
+                        </select>
+                        <small class="text-muted">Możesz dodać członków rodziny w swoim profilu.</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Typ wizyty</label>
+                        <select name="visit_type" class="form-select" required>
+                            <option value="Konsultacja">Konsultacja ({{ doctor.price }} zł)</option>
+                            <option value="USG">USG ({{ doctor.price + 50 }} zł)</option>
+                            <option value="Badanie kontrolne">Badanie kontrolne ({{ doctor.price - 30 }} zł)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-lg w-100 mt-3">
+                        ✓ Potwierdź rezerwację
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

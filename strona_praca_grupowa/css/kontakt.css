@@ -1,0 +1,260 @@
+/* -------------------- Import czcionek -------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+NG+Modern:wght@100..400&display=swap');
+
+/* -------------------- Reset i podstawy -------------------- */
+body,
+html {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    /* blokuje poziomy scroll */
+    font-family: 'Playwrite NG Modern', sans-serif;
+}
+
+/* -------------------- Header / Navbar -------------------- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    /* logo po lewej, hamburger po prawej */
+    align-items: center;
+    padding: 1rem 2rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 2rem;
+    height: 1.8rem;
+    cursor: pointer;
+}
+
+.hamburger span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: #333;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* Menu główne */
+.nav-menu {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+/* dla mobile */
+@media(max-width: 768px) {
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: rgba(255, 255, 255, 0.95);
+        flex-direction: column;
+        width: 200px;
+        padding: 1rem;
+        display: none;
+        /* pokazuje się po kliknięciu hamburgera */
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+}
+
+/* -------------------- Kontakt główny -------------------- */
+.contact-main {
+    max-width: 1200px;
+    width: 100%;
+    padding: 5rem 2rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4rem;
+    color: #4b4b4b;
+    box-sizing: border-box;
+    font-family: 'Playwrite NG Modern', sans-serif;
+}
+
+/* -------------------- Gradient tło sekcji kontaktowej z glass effect -------------------- */
+.contact-container {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(15px);
+    padding: 3.5rem;
+    border-radius: 3rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s ease;
+    box-sizing: border-box;
+}
+
+.contact-container:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+/* -------------------- Kontakt info -------------------- */
+
+.contact-info {
+    background: linear-gradient(90deg, #d6c1f2, #a3c4f3);
+    background-size: 200% 100%;
+    animation: gradientShift 8s ease infinite;
+    padding: 2rem;
+    border-radius: 2rem;
+    border: 2px solid #EF798A;
+    flex: 1;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.contact-info h2,
+.contact-info p,
+.contact-info a {
+    font-size: 1.6rem;
+    color: #FF69B4;
+    /* kolor LED */
+    -webkit-text-stroke: 0.5px #FF69B4;
+    /* ostra obwódka LED */
+    text-stroke: 0.5px #FF69B4;
+    /* dla kompatybilności */
+    text-shadow: 0 0 1px #FF69B4;
+    /* minimalny glow dla efektu LED */
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.contact-info a {
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.contact-info:hover h2,
+.contact-info:hover p,
+.contact-info:hover a {
+    color: #8A2BE2;
+    /* fioletowy LED */
+    -webkit-text-stroke: 0.5px #8A2BE2;
+    text-stroke: 0.5px #8A2BE2;
+    text-shadow: 0 0 1px #8A2BE2;
+}
+
+/* -------------------- Animacja gradientu -------------------- */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 0%;
+    }
+
+    50% {
+        background-position: 100% 0%;
+    }
+
+    100% {
+        background-position: 0% 0%;
+    }
+}
+
+/* -------------------- Formularz -------------------- */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    flex: 2;
+    align-items: center;
+}
+
+.contact-form .form-left,
+.contact-form .form-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 1rem 1.5rem;
+    border-radius: 1.5rem;
+    border: 2px solid #EF798A;
+    font-family: inherit;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #f88899;
+    box-shadow: 0 6px 25px rgba(239, 121, 138, 0.4);
+    transform: translateY(-2px);
+}
+
+.contact-form label {
+    font-weight: 600;
+    color: #9D8189;
+    margin-bottom: 0.3rem;
+}
+
+.contact-form button {
+    padding: 1rem 3rem;
+    border-radius: 2rem;
+    background: linear-gradient(135deg, #EF798A, #f88899);
+    color: #fff;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 30px rgba(239, 121, 138, 0.35);
+    align-self: center;
+}
+
+.contact-form button:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 40px rgba(239, 121, 138, 0.5);
+}
+
+/* -------------------- Responsywność i symetria -------------------- */
+@media(min-width: 768px) {
+    .contact-container {
+        flex-direction: row;
+        gap: 3rem;
+    }
+
+    .contact-form {
+        flex-direction: row;
+        gap: 2.5rem;
+    }
+
+    .contact-form .form-left,
+    .contact-form .form-right {
+        flex: 1;
+    }
+
+    .contact-info h2,
+    .contact-info p {
+        text-align: center;
+    }
+}
+
+@media(min-width: 1024px) {
+    .contact-main {
+        padding: 6rem 3rem;
+    }
+
+    .contact-container {
+        padding: 4rem;
+    }
+}

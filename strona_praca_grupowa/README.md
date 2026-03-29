@@ -1,0 +1,1 @@
+Projekt strony statycznej (strona z przepisami) zrealizowany w ramach pracy grupowej.

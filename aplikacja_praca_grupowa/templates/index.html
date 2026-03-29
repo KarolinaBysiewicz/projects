@@ -1,0 +1,70 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row col-center">
+    <div class="col-md-8">
+            <h1>Znajdź lekarza i umów wizytę</h1>
+            <div class="card">
+                <form action="/search" method="GET">
+                    <div class="search-form">
+                        <div>
+                            <label class="form-label">Specjalizacja</label>
+                            <input type="text" name="specialization" class="form-control"
+                                   placeholder="Wpisz specjalizację..." autocomplete="off" list="specList">
+                            <datalist id="specList">
+                                <option value="Kardiolog">
+                                <option value="Dermatolog">
+                                <option value="Psychiatra">
+                                <option value="Neurolog">
+                                <option value="Ortopeda">
+                                <option value="Ginekolog">
+                            </datalist>
+                        </div>
+
+                        <div>
+                            <label class="form-label">Lokalizacja</label>
+                            <input type="text" name="location" class="form-control"
+                                   placeholder="Wpisz miasto..." autocomplete="off" list="cityList">
+                            <datalist id="cityList">
+                                <option value="Kraków">
+                                <option value="Warszawa">
+                                <option value="Wrocław">
+                                <option value="Poznań">
+                                <option value="Gdańsk">
+                                <option value="Łódź">
+                                <option value="Katowice">
+                            </datalist>
+                        </div>
+
+                        <div>
+                            <label class="form-label">Data (opcjonalnie)</label>
+                            <input type="date" name="date" class="form-control">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100px; height: 45px">Szukaj</button>
+                </form>
+            </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Wyszukiwarka</h3>
+                <p class="text-muted">Przeglądaj bazę specjalistów, filtruj po lokalizacji i opiniach.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⭐</div>
+                <h3>Opinie</h3>
+                <p class="text-muted">Czytaj zweryfikowane oceny pacjentów po wizytach.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h3>Rezerwacja online</h3>
+                <p class="text-muted">Umów wizytę online bez dzwonienia, 24/7.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+# Środowisko wirtualne
+venv/
+env/
+.venv/
+
+# Flask
+__pycache__/
+*.pyc
+*.pyo
+instance/
+
+# IDE
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Dane użytkowników (NIE COMMITUJ DO GITA!)
+medibook_data.json
+
+# Inne
+*.log

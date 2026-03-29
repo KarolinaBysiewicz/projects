@@ -1,0 +1,552 @@
+/* Import czcionek */
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+NG+Modern:wght@100..400&display=swap');
+
+/* -------------------- Body -------------------- */
+body {
+   padding: 0;
+   margin: 0;
+   min-height: 100vh;
+   width: 100%;
+   background-color: #f5c9dd;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   font-family: 'Playwrite NG Modern', cursive;
+   font-optical-sizing: auto;
+   font-weight: 500;
+   font-style: normal;
+   color: #9D8189;
+   position: relative;
+   overflow-x: hidden;
+}
+
+/* --- Dynamiczne tło z 4 zdjęciami --- */
+body {
+   background: linear-gradient(180deg, rgba(245, 201, 221, 0.9), rgba(255, 255, 255, 0.95));
+   position: relative;
+   overflow-x: hidden;
+   z-index: 0;
+}
+
+
+/* --- Dynamiczne tło z 4 zdjęciami --- */
+.bg-layer {
+   position: fixed;
+   width: 200px;
+   /* stała szerokość zdjęcia */
+   height: 200px;
+   /* stała wysokość zdjęcia */
+   background-size: cover;
+   /* wypełnia całe divy */
+   background-repeat: no-repeat;
+   background-position: center;
+   z-index: -1;
+   opacity: 0.15;
+   animation: moveBg 60s infinite alternate ease-in-out;
+}
+
+/* Pozycjonowanie i zdjęcia */
+.bg1 {
+   top: 0;
+   left: 0;
+   background-image: url("../img/bg1.jpg");
+}
+
+.bg2 {
+   top: 0;
+   right: 0;
+   background-image: url("../img/bg2.jpg");
+}
+
+.bg3 {
+   bottom: 0;
+   left: 0;
+   background-image: url("../img/bg3.jpg");
+}
+
+.bg4 {
+   bottom: 0;
+   right: 0;
+   background-image: url("../img/bg4.jpg");
+}
+
+/* Animacja przesuwania tła */
+@keyframes moveBg {
+   0% {
+      transform: translate(0, 0);
+   }
+
+   100% {
+      transform: translate(5px, 5px);
+   }
+}
+
+/* -------------------- Nawigacja -------------------- */
+.nav-logo {
+   width: 140px;
+   height: 120px;
+   background-image: url("../img/krosant.png");
+   background-size: contain;
+   background-repeat: no-repeat;
+   background-position: center;
+   text-indent: -9999px;
+   overflow: hidden;
+   flex-shrink: 0;
+}
+
+nav {
+   width: 100%;
+   box-sizing: border-box;
+   padding: 1rem 3rem;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   position: relative;
+   z-index: 2;
+   backdrop-filter: blur(6px);
+   background: rgba(255, 255, 255, 0.35);
+   border-bottom: 1px solid rgba(239, 121, 138, 0.2);
+}
+
+nav .content,
+footer .content {
+   width: 100%;
+   max-width: 2100px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+}
+
+nav ul {
+   list-style: none;
+   display: none;
+}
+
+nav ul.active {
+   position: fixed;
+   /* aby zakryło cały ekran */
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100vh;
+   /* pełna wysokość okna */
+   box-sizing: border-box;
+
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   /* wyśrodkowanie pionowe */
+   align-items: center;
+   /* wyśrodkowanie poziome */
+   gap: 2rem;
+
+   padding: 2rem;
+   margin: 0;
+
+   background-color: #fff;
+   /* pełne białe tło */
+   z-index: 999;
+   /* nad wszystkim */
+   transition: opacity 0.3s ease-in-out;
+}
+
+nav ul.active a {
+   color: #9D8189;
+   /* zachowuje Twój kolor */
+   font-weight: 900;
+   /* zachowuje Twój styl */
+   text-decoration: none;
+   transition: 0.2s ease-in-out;
+}
+
+nav ul.active a:hover {
+   color: #EF798A;
+   /* jak wcześniej */
+}
+
+nav ul a:hover,
+nav ul a.active,
+footer ul a:hover,
+footer ul a.active {
+   color: #EF798A;
+}
+
+nav svg {
+   width: 1.7rem;
+   height: 1.7rem;
+}
+
+/* -------------------- Main -------------------- */
+main {
+   flex: 1;
+   width: 100%;
+   box-sizing: border-box;
+   max-width: 2100px;
+   padding: 1rem 3rem;
+   position: relative;
+   z-index: 1;
+   animation: fadeIn 1.2s ease-out forwards;
+   opacity: 0;
+}
+
+main.post{
+   padding-top: 0;
+}
+
+/* --- Animacja wchodzenia treści --- */
+@keyframes fadeIn {
+   from {
+      opacity: 0;
+      transform: translateY(20px);
+   }
+
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
+}
+
+/* -------------------- Nagłówki -------------------- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+   font-family: inherit;
+   color: #EF798A;
+   font-weight: 500;
+}
+
+/* -------------------- Teksty -------------------- */
+p.post-subtitle {
+   color: #C6ECAE;
+}
+
+p.secondary {
+   color: #EF798A;
+}
+
+/* -------------------- Formularz kontaktowy -------------------- */
+.contact-form {
+   display: flex;
+   gap: 2rem;
+   flex-wrap: wrap;
+   margin-top: 2rem;
+}
+
+.contact-form .form-left,
+.contact-form .form-right {
+   flex: 1 1 300px;
+   display: flex;
+   flex-direction: column;
+   gap: 1rem;
+}
+
+.contact-form label {
+   font-weight: 500;
+   color: #9D8189;
+}
+
+.contact-form input,
+.contact-form textarea {
+   padding: 0.8rem 1rem;
+   border: 1px solid #EF798A;
+   border-radius: 0.5rem;
+   font-family: inherit;
+   font-size: 1rem;
+   color: #9D8189;
+   background-color: #fff;
+   transition: 0.2s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+   outline: none;
+   border-color: #f88899;
+   box-shadow: 0 0 5px rgba(239, 121, 138, 0.4);
+}
+
+/* -------------------- Kontakt info -------------------- */
+.contact-info {
+   margin-top: 2rem;
+   font-size: 1rem;
+   color: #9D8189;
+}
+
+.contact-info h2 {
+   margin-bottom: 1rem;
+}
+
+/* -------------------- Post -------------------- */
+.card-container {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.card {
+   background: white;
+   width: 100%;
+   min-width: 17rem;
+   flex: 1;
+}
+
+.card .img-container {
+   height: 23rem;
+   overflow: hidden;
+   object-fit: cover;
+}
+
+.card img {
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+}
+
+.card p {
+   font-size: 1rem;
+   padding: 1rem;
+}
+
+.card h2 {
+   padding: 1rem;
+}
+
+/* -------------------- Footer -------------------- */
+footer {
+   width: 100%;
+   box-sizing: border-box;
+   padding: 0.5rem 3rem;
+   font-size: 0.9rem;
+   display: none;
+   position: relative;
+   z-index: 2;
+   backdrop-filter: blur(6px);
+   background: rgba(255, 255, 255, 0.3);
+}
+
+footer ul {
+   list-style: none;
+   display: flex;
+   gap: 1rem;
+}
+
+footer ul a {
+   color: #9D8189;
+   text-decoration: none;
+   transition: 0.1s ease-in-out;
+}
+
+/* --- Galeria przepisów --- */
+.kategorie {
+   text-align: center;
+   margin-top: 2rem;
+}
+
+.kategorie p {
+   font-size: 1.2rem;
+   color: #9D8189;
+   margin-bottom: 2rem;
+}
+
+/* Siatka z kategoriami lub przepisami */
+.grid {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+   gap: 1.5rem;
+   width: 100%;
+   max-width: 1200px;
+   margin: 0 auto;
+   box-sizing: border-box;
+}
+
+.grid a {
+   display: block;
+   background-color: #fff;
+   border: 2px solid #EF798A;
+   color: #9D8189;
+   text-decoration: none;
+   padding: 2rem;
+   font-weight: 700;
+   border-radius: 1rem;
+   transition: all 0.3s ease-in-out;
+   box-shadow: 0 3px 8px rgba(239, 121, 138, 0.15);
+}
+
+.grid a:hover {
+   background-color: #EF798A;
+   color: #fff;
+   transform: translateY(-5px);
+   box-shadow: 0 8px 20px rgba(239, 121, 138, 0.25);
+}
+
+.grid a img {
+   width: 100%;
+   height: 200px;
+   object-fit: cover;
+   border-radius: 1rem;
+   margin-bottom: 1rem;
+}
+
+/*styl dla obrazków przepisów*/
+.przepis-img {
+   width: 100%;
+   max-width: 600px;
+   display: block;
+   margin: 1rem auto;
+   border-radius: 1rem;
+   box-shadow: 0 6px 15px rgba(239, 121, 138, 0.25);
+}
+
+@media(min-width: 1024px) {
+   nav ul {
+      display: flex;
+      gap: 3rem;
+   }
+
+   nav svg {
+      display: none;
+   }
+
+   footer {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+   }
+   
+   .card {
+      flex: 0 1 23%;
+      min-width: 17rem;
+   }
+}
+
+/* --- Ogólny styl dla wszystkich linków --- */
+a {
+   color: #9D8189;
+   text-decoration: none;
+   font-weight: 500;
+   transition: color 0.2s ease-in-out;
+}
+
+a:hover {
+   color: #EF798A;
+   text-decoration: none;
+   /* żeby nie było niebieskiego podkreślenia */
+}
+
+a:visited {
+   color: #9D8189;
+   /* żeby po kliknięciu link nie zmieniał koloru */
+}
+
+
+/* -------------------- Przyciski -------------------- */
+a.button {
+   display: inline-block;
+   background-color: #EF798A;
+   text-decoration: none;
+   color: #fff;
+   padding: 1rem 3rem;
+   border-radius: 3rem;
+   margin: 1rem;
+   transition: 0.3s ease-in-out;
+   box-shadow: 0 4px 10px rgba(239, 121, 138, 0.3);
+}
+
+a.button:hover {
+   background-color: #f88899;
+   transform: translateY(-3px);
+   box-shadow: 0 6px 15px rgba(239, 121, 138, 0.4);
+}
+
+a.button::after {
+   content: '›';
+   margin-left: 0.5rem;
+}
+
+/* --- Styl dla strony głównej --- */
+main {
+   flex: 1;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   text-align: center;
+   padding: 2rem;
+   min-height: 70vh;
+}
+
+main h1 {
+   font-size: 3rem;
+   color: #EF798A;
+   margin-bottom: 1rem;
+   animation: fadeInDown 1s ease-out forwards;
+}
+
+main p {
+   font-size: 1.4rem;
+   color: #9D8189;
+   max-width: 700px;
+   animation: fadeInUp 1s ease-out forwards;
+}
+
+/* --- Animacje dla tekstu --- */
+@keyframes fadeInDown {
+   from {
+      opacity: 0;
+      transform: translateY(-20px);
+   }
+
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
+}
+
+@keyframes fadeInUp {
+   from {
+      opacity: 0;
+      transform: translateY(20px);
+   }
+
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
+}
+
+/* --- Logo w stopce --- */
+.footer-logo {
+   width: 140px;
+   /* szerokość dopasowana do Twojego logo */
+   height: 120px;
+   /* wysokość dopasowana do Twojego logo */
+   background-image: url("../img/krosant.png");
+   background-size: contain;
+   background-repeat: no-repeat;
+   background-position: center;
+}
+
+/*przyciski powrotu do galerii przepisow */
+.back-button-container {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.back-button {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.35); 
+  color: #995555;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  transition: background-color 0.3s ease;
+  font-weight: 500;
+}
+
+.back-button:hover {
+  background-color: #d7beca;
+}
