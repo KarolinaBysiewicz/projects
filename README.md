@@ -1,0 +1,1 @@
+Prezentowane projekty zostały zrealizowane w ramach zajęć akademickich.
